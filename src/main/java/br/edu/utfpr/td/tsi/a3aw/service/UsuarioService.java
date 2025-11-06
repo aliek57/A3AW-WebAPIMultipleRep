@@ -15,5 +15,7 @@ public interface UsuarioService {
 	public Usuario localizar(String idUsuario);
 
 	public List<Usuario> listarTodos();
+	
+	public List<Usuario> buscarPorEmail(String email);
 
 }

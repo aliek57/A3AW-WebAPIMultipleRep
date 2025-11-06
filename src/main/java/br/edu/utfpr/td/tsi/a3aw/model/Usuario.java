@@ -1,10 +1,14 @@
 package br.edu.utfpr.td.tsi.a3aw.model;
 
+import java.time.LocalDate;
+import jakarta.xml.bind.annotation.XmlRootElement;
+
+@XmlRootElement
 public class Usuario {
 	private String id;
 	private String nome;
 	private String email;
-	private int idade;
+	private LocalDate dataNascimento;
 
 	public String getId() {
 		return id;
@@ -27,11 +31,11 @@ public class Usuario {
 		this.email = email;
 	}
 
-	public int getIdade() {
-		return idade;
+	public LocalDate getDataNascimento() {
+		return dataNascimento;
 	}
-	public void setIdade(int idade) {
-		this.idade = idade;
+	public void setDataNascimento(LocalDate dataNascimento) {
+		this.dataNascimento = dataNascimento;
 	}
 }
 

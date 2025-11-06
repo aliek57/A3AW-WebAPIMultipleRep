@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Repository;
 
@@ -24,6 +25,15 @@ public class UsuarioRepository {
 	
 	public Optional<Usuario> buscarPorId(String id) {
         return Optional.ofNullable(bd.get(id));
+    }
+	
+	public List<Usuario> buscarPorEmail(String email) {
+        if (email == null || email.isEmpty()) {
+            return new ArrayList<>();
+        }    
+        return bd.values().stream()
+            .filter(usuario -> usuario.getEmail() != null && usuario.getEmail().equalsIgnoreCase(email))
+            .collect(Collectors.toList());
     }
 	
 	public List<Usuario> buscarTodos() {

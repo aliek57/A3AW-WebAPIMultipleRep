@@ -3,6 +3,8 @@ package br.edu.utfpr.td.tsi.a3aw.service;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.time.LocalDate;
+import java.time.Period;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -16,8 +18,22 @@ public class UsuarioServiceImpl implements UsuarioService {
 	@Autowired
 	private UsuarioRepository usuarioRepository;
 
+	private void validarIdade(Usuario usuario) {
+        if (usuario.getDataNascimento() == null) {
+            throw new RuntimeException("Data de nascimento é obrigatória.");
+        }
+        
+        LocalDate hoje = LocalDate.now();
+        int idade = Period.between(usuario.getDataNascimento(), hoje).getYears();
+        
+        if (idade < 18) {
+            throw new RuntimeException("Usuário menor de 18 anos não é permitido.");
+        }
+    }
+	
 	@Override
 	public void cadastrar(Usuario usuario) {
+		validarIdade(usuario);
 		usuario.setId(UUID.randomUUID().toString());
 		usuarioRepository.salvar(usuario);
 	}
@@ -41,6 +57,7 @@ public class UsuarioServiceImpl implements UsuarioService {
 		if (usuarioRepository.buscarPorId(usuario.getId()).isEmpty()) {
             throw new RuntimeException("Usuário não encontrado para atualização.");
         }
+		validarIdade(usuario);
 		usuarioRepository.salvar(usuario);
 	}
 
@@ -51,4 +68,9 @@ public class UsuarioServiceImpl implements UsuarioService {
         }
         usuarioRepository.remover(idUsuario);
 	}
+	
+	@Override
+    public List<Usuario> buscarPorEmail(String email) {
+        return usuarioRepository.buscarPorEmail(email);
+    }
 }
