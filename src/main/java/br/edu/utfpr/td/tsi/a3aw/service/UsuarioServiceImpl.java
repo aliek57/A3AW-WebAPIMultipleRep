@@ -5,6 +5,7 @@ import java.util.Optional;
 import java.util.UUID;
 import java.time.LocalDate;
 import java.time.Period;
+import java.time.format.DateTimeParseException;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -23,8 +24,15 @@ public class UsuarioServiceImpl implements UsuarioService {
             throw new RuntimeException("Data de nascimento é obrigatória.");
         }
         
+        LocalDate dataNasc;
+        try {
+            dataNasc = LocalDate.parse(usuario.getDataNascimento());
+        } catch (DateTimeParseException e) {
+            throw new RuntimeException("Formato válido: AAAA-MM-DD.");
+        }
+        
         LocalDate hoje = LocalDate.now();
-        int idade = Period.between(usuario.getDataNascimento(), hoje).getYears();
+        int idade = Period.between(dataNasc, hoje).getYears();
         
         if (idade < 18) {
             throw new RuntimeException("Usuário menor de 18 anos não é permitido.");

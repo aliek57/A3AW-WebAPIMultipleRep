@@ -8,7 +8,7 @@ public class Usuario {
 	private String id;
 	private String nome;
 	private String email;
-	private LocalDate dataNascimento;
+	private String dataNascimento;
 
 	public String getId() {
 		return id;
@@ -31,10 +31,10 @@ public class Usuario {
 		this.email = email;
 	}
 
-	public LocalDate getDataNascimento() {
+	public String getDataNascimento() {
 		return dataNascimento;
 	}
-	public void setDataNascimento(LocalDate dataNascimento) {
+	public void setDataNascimento(String dataNascimento) {
 		this.dataNascimento = dataNascimento;
 	}
 }

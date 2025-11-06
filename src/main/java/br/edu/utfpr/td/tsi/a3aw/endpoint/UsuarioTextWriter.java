@@ -5,7 +5,6 @@ import java.io.OutputStream;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Type;
 import java.nio.charset.StandardCharsets;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import br.edu.utfpr.td.tsi.a3aw.model.Usuario;
@@ -19,8 +18,6 @@ import jakarta.ws.rs.ext.Provider;
 @Provider
 @Produces(MediaType.TEXT_PLAIN)
 public class UsuarioTextWriter implements MessageBodyWriter<Object> {
-
-    private final DateTimeFormatter dtf = DateTimeFormatter.ISO_LOCAL_DATE;
 
     @Override
     public boolean isWriteable(Class<?> type, Type genericType, Annotation[] annotations, MediaType mediaType) {
@@ -58,9 +55,7 @@ public class UsuarioTextWriter implements MessageBodyWriter<Object> {
             return "Usuário nulo.";
         }
 
-        String dataNascStr = (usuario.getDataNascimento() != null)
-                ? usuario.getDataNascimento().format(dtf)
-                : "não informada";
+        String dataNascStr = safe(usuario.getDataNascimento());
 
         return String.format(
                 "ID: %s\nNome: %s\nEmail: %s\nData Nasc: %s",
